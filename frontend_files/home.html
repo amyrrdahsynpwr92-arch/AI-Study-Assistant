@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyGPT</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23231d5c'/><path d='M7 20h18' stroke='%23ffe14d' stroke-width='7'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="stylesheet" href="./styles/style.css">
+    <script>
+        // Apply the saved theme before first paint to avoid a flash.
+        try {
+            const t = localStorage.getItem('studygpt.theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.dataset.theme = t;
+        } catch (e) {}
+    </script>
+</head>
+<body>
+    <div class="AI-study-assistant">
+        <aside class="side-bar" id="sidebar" aria-label="Chats and study tools">
+            <div class="brand_name">
+                <h2>StudyGPT</h2>
+                <button type="button" class="icon-btn sidebar-toggle" aria-label="Hide sidebar" title="Hide sidebar (Ctrl+B)"><i class="fa-solid fa-angles-left"></i></button>
+            </div>
+
+            <button type="button" class="new-session-button"><i class="fa-solid fa-plus"></i><span>New chat</span></button>
+
+            <label class="search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" class="search-input" placeholder="Search chats" aria-label="Search chats">
+                <kbd>Ctrl K</kbd>
+            </label>
+
+            <nav class="chat-history" aria-label="Chat history">
+                <div class="sessions"></div>
+            </nav>
+
+            <section class="timer" aria-label="Study timer">
+                <div class="timer-ring">
+                    <span class="timer-time">25:00</span>
+                </div>
+                <div class="timer-info">
+                    <span class="timer-mode">Focus session</span>
+                    <div>
+                        <button type="button" class="icon-btn timer-start" aria-label="Start timer" title="Start timer"><i class="fa-solid fa-play"></i></button>
+                        <button type="button" class="icon-btn timer-reset" aria-label="Reset timer" title="Reset timer"><i class="fa-solid fa-rotate-left"></i></button>
+                        <button type="button" class="icon-btn timer-skip" aria-label="Switch focus or break" title="Switch focus or break"><i class="fa-solid fa-forward-step"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="side-footer">
+                <button type="button" class="side-link theme-toggle"><i class="fa-solid fa-moon"></i><span>Dark mode</span></button>
+                <button type="button" class="side-link shortcuts-open"><i class="fa-solid fa-keyboard"></i><span>Shortcuts</span></button>
+                <button type="button" class="side-link clear-all"><i class="fa-solid fa-trash-can"></i><span>Delete all chats</span></button>
+            </div>
+        </aside>
+        <div class="scrim"></div>
+
+        <main>
+            <header class="top-bar">
+                <button type="button" class="icon-btn sidebar-open" aria-label="Show sidebar" title="Show sidebar (Ctrl+B)"><i class="fa-solid fa-bars"></i></button>
+                <h1 class="chat-title" dir="auto">New chat</h1>
+                <button type="button" class="doc-chip" hidden title="Replace PDF">
+                    <i class="fa-solid fa-file-pdf"></i><span class="doc-name"></span>
+                </button>
+                <button type="button" class="icon-btn export-chat" aria-label="Download chat" title="Download chat as Markdown"><i class="fa-solid fa-download"></i></button>
+            </header>
+
+            <div class="chat-section">
+                <div class="welcome">
+                    <h2><span>Drop in a PDF.</span><br><span>Ask it anything.</span></h2>
+                    <div class="file-getter">
+                        <button type="button" class="upload-file-primary">
+                            <i class="fa-solid fa-file-arrow-up"></i>
+                            <strong class="drop-title">Choose a PDF</strong>
+                            <span class="drop-hint">or drag it anywhere onto this page</span>
+                        </button>
+                        <input id="file-input" class="uploaded-file" type="file" accept=".pdf,application/pdf" hidden>
+                    </div>
+                    <div class="study-tools"></div>
+                </div>
+                <div class="messages" aria-live="polite"></div>
+            </div>
+
+            <button type="button" class="scroll-down icon-btn" aria-label="Jump to latest" hidden><i class="fa-solid fa-arrow-down"></i></button>
+
+            <div class="composer">
+                <div class="quick-tools"></div>
+                <div class="input-box">
+                    <textarea class="prompt-input" rows="1" dir="auto" placeholder="Ask about your PDF" aria-label="Your question"></textarea>
+                    <div class="input-row">
+                        <button type="button" class="upload-file-secondary icon-btn" aria-label="Attach PDF" title="Attach PDF"><i class="fa-solid fa-paperclip"></i></button>
+                        <select class="language-model" aria-label="Model" title="The backend currently always answers with GPT-OSS 120B">
+                            <option value="openai/gpt-oss-120b">GPT-OSS 120B</option>
+                            <option value="openai/gpt-oss-20b">GPT-OSS 20B</option>
+                            <option value="openai/gpt-oss-safeguard-20b">GPT-OSS Safeguard 20B</option>
+                        </select>
+                        <span class="spacer"></span>
+                        <button type="button" class="voice-button icon-btn" aria-label="Dictate" title="Dictate" hidden><i class="fa-solid fa-microphone"></i></button>
+                        <button type="button" class="send-button" aria-label="Send" title="Send (Enter)" disabled><i class="fa-solid fa-arrow-up"></i></button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="drop-overlay" aria-hidden="true"><div>Drop your PDF to attach it</div></div>
+    <div class="toasts" role="status"></div>
+
+    <dialog class="shortcuts">
+        <h3>Keyboard shortcuts</h3>
+        <dl>
+            <dt><kbd>Enter</kbd></dt><dd>Send</dd>
+            <dt><kbd>Shift</kbd> <kbd>Enter</kbd></dt><dd>New line</dd>
+            <dt><kbd>Ctrl</kbd> <kbd>K</kbd></dt><dd>Search chats</dd>
+            <dt><kbd>Ctrl</kbd> <kbd>B</kbd></dt><dd>Show or hide sidebar</dd>
+            <dt><kbd>Alt</kbd> <kbd>N</kbd></dt><dd>New chat</dd>
+            <dt><kbd>Esc</kbd></dt><dd>Close sidebar on phones</dd>
+        </dl>
+        <form method="dialog"><button class="primary-btn">Close</button></form>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+    <script type="module" src="js_files/ChatUpdate.js"></script>
+    <script type="module" src="js_files/AIAssistant.js"></script>
+</body>
+</html>
